@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webhook Relay</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Webhook Relay</h1>
+    </div>
+    <div class="topbar-right">
+      <span id="live-indicator" class="live-indicator">Bağlı değil</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Yeni Kutu</h2>
+        <form id="create-inbox-form" class="stack">
+          <input id="new-inbox-name" type="text" placeholder="Kutu adı" maxlength="200" required />
+          <input id="new-inbox-destination" type="url" placeholder="Hedef URL (opsiyonel)" />
+          <button type="submit" class="btn primary">Kutu Oluştur</button>
+        </form>
+      </section>
+
+      <section class="panel grow">
+        <div class="panel-header">
+          <h2>Kutular</h2>
+          <button id="refresh-inboxes" class="btn ghost small" title="Yenile">⟳</button>
+        </div>
+        <ul id="inbox-list" class="inbox-list"></ul>
+      </section>
+    </aside>
+
+    <main class="content">
+      <div id="empty-state" class="empty-state">
+        <h2>Bir kutu seçin veya yeni kutu oluşturun</h2>
+        <p>Kutuya gelen her HTTP isteği kaydedilir ve burada canlı görünür.</p>
+      </div>
+
+      <div id="inbox-view" class="inbox-view hidden">
+        <section class="inbox-header panel">
+          <div class="inbox-title-row">
+            <div>
+              <h2 id="selected-inbox-name"></h2>
+              <div class="muted small" id="selected-inbox-meta"></div>
+            </div>
+            <div class="actions">
+              <button id="delete-inbox" class="btn danger small">Kutuyu Sil</button>
+              <button id="clear-requests" class="btn ghost small">İstekleri Temizle</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>Hook URL</label>
+            <div class="copy-row">
+              <code id="hook-url" class="code-box"></code>
+              <button id="copy-hook-url" class="btn small">Kopyala</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>Hedef URL (destination_url)</label>
+            <div class="copy-row">
+              <input id="destination-url" type="url" placeholder="https://ornek.com/webhook" />
+              <button id="save-destination" class="btn small primary">Kaydet</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>İmza Anahtarı (secret)</label>
+            <div class="copy-row">
+              <code id="inbox-secret" class="code-box"></code>
+              <button id="copy-secret" class="btn small">Kopyala</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>curl Örneği</label>
+            <div class="copy-row">
+              <code id="hook-curl" class="code-box wrap"></code>
+              <button id="copy-hook-curl" class="btn small">Kopyala</button>
+            </div>
+          </div>
+        </section>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="requests">İstekler <span id="requests-count" class="count">0</span></button>
+          <button class="tab" data-tab="dead-letter">Dead Letter <span id="dead-letter-count" class="count">0</span></button>
+        </nav>
+
+        <section id="tab-requests" class="tab-panel">
+          <div class="request-layout">
+            <div class="request-list-panel panel">
+              <div id="request-list" class="request-list"></div>
+              <div id="request-pagination" class="pagination hidden">
+                <button id="prev-page" class="btn small ghost">← Önceki</button>
+                <span id="page-info" class="muted small"></span>
+                <button id="next-page" class="btn small ghost">Sonraki →</button>
+              </div>
+            </div>
+            <div id="request-detail" class="request-detail panel">
+              <div class="empty-state small">
+                <p>Detayını görmek için bir istek seçin.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-dead-letter" class="tab-panel hidden">
+          <div class="panel">
+            <div id="dead-letter-list" class="dead-letter-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

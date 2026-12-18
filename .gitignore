@@ -1,0 +1,24 @@
+# Sırlar ve ortam
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Sanal ortam
+.venv/
+venv/
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
